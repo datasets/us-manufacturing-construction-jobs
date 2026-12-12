@@ -1,0 +1,209 @@
+{
+  "name": "us-manufacturing-construction-jobs",
+  "title": "US factory and construction jobs since 1939",
+  "description": "US factories lost 2.9 million jobs between January 2001 and April 2006, when construction employment peaked before the housing bust, while construction added 900,000, most of them building and fitting out homes; when the bubble burst, construction lost 2.3 million more. Monthly employment in manufacturing, construction and residential construction, total nonfarm payrolls and the prime-age employment rate, from the US Bureau of Labor Statistics, 1939 to November 2026.",
+  "keywords": [
+    "manufacturing",
+    "construction",
+    "housing bubble",
+    "employment",
+    "jobs",
+    "payrolls",
+    "United States",
+    "BLS",
+    "FRED",
+    "monthly",
+    "time series"
+  ],
+  "temporalCoverage": "1939-01/2026-11",
+  "spatialCoverage": "United States",
+  "citation": "US Bureau of Labor Statistics, Current Employment Statistics (series CES0000000001, CES3000000001, CES2000000001, CES2023610001, CES2023800101) and Current Population Survey (LNS12300060), retrieved from FRED, Federal Reserve Bank of St. Louis, on 2026-12-13. Packaged as \"US factory and construction jobs since 1939\", DataHub, https://datahub.io/core/us-manufacturing-construction-jobs.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government. BLS: \"everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations.\" BLS asks users to cite the Bureau of Labor Statistics as the source.",
+      "path": "https://www.bls.gov/opub/copyright-information.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Labor Statistics, Current Employment Statistics (CES), national employment, seasonally adjusted",
+      "path": "https://www.bls.gov/ces/"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, Current Population Survey (CPS), employment-population ratio, 25-54 years, seasonally adjusted (LNS12300060)",
+      "path": "https://data.bls.gov/timeseries/LNS12300060"
+    },
+    {
+      "title": "FRED, Federal Reserve Bank of St. Louis (retrieval route): series PAYEMS, MANEMP, USCONS, CES2023610001, CES2023800101, LNS12300060",
+      "path": "https://fred.stlouisfed.org/series/MANEMP"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/us-jobs-by-sector.csv",
+      "name": "us-jobs-by-sector",
+      "title": "US employment by sector and prime-age employment rate, monthly",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month, written as its first day (YYYY-MM-01). January 1939 to November 2026."
+          },
+          {
+            "name": "total_nonfarm",
+            "type": "integer",
+            "description": "All employees on nonfarm payrolls, thousands, seasonally adjusted (BLS CES0000000001; FRED PAYEMS)."
+          },
+          {
+            "name": "manufacturing",
+            "type": "integer",
+            "description": "All employees in manufacturing, thousands, seasonally adjusted (BLS CES3000000001; FRED MANEMP)."
+          },
+          {
+            "name": "construction",
+            "type": "integer",
+            "description": "All employees in construction, thousands, seasonally adjusted (BLS CES2000000001; FRED USCONS)."
+          },
+          {
+            "name": "residential_building",
+            "type": "number",
+            "description": "All employees in residential building construction, thousands, seasonally adjusted (BLS CES2023610001). From January 1985; empty before."
+          },
+          {
+            "name": "residential_specialty_trades",
+            "type": "number",
+            "description": "All employees of residential specialty trade contractors (for example plumbers, electricians, roofers working on homes), thousands, seasonally adjusted (BLS CES2023800101). From January 2001; empty before."
+          },
+          {
+            "name": "manufacturing_share",
+            "type": "number",
+            "description": "Manufacturing as a percentage of all nonfarm payroll jobs: 100 x manufacturing / total_nonfarm, rounded to 2 decimals. Calculated for this dataset; not a BLS figure."
+          },
+          {
+            "name": "employment_rate_25_54",
+            "type": "number",
+            "description": "Employment-population ratio for people aged 25 to 54 (share of the civilian non-institutional population with a job), percent, seasonally adjusted (BLS CPS LNS12300060). From January 1948; empty before, and empty for October 2025, when the survey was not run because of the lapse in federal appropriations."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "factory-vs-construction-jobs",
+      "title": "Factories lost 2.9 million jobs in the housing boom while construction added 900,000",
+      "description": "US jobs in manufacturing (black) and construction (grey), thousands, seasonally adjusted, 1939 to 2026.",
+      "resources": [
+        "us-jobs-by-sector"
+      ],
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "date"
+        ],
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            20000
+          ],
+          "tickFormat": ",d",
+          "label": "Jobs (thousands)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "manufacturing",
+            "stroke": "#111827"
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "construction",
+            "stroke": "#8b929d"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1979-06-01",
+                "v": 19553,
+                "label": "Factory jobs peaked at 19.6 million, June 1979"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "middle",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2006-04-01",
+                "v": 7726,
+                "label": "Housing-boom peak, April 2006"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1950-01-01",
+                "v": 15500,
+                "label": "Manufacturing"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "1950-01-01",
+                "v": 3800,
+                "label": "Construction"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}
