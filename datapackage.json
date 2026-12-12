@@ -104,7 +104,7 @@
     {
       "name": "factory-vs-construction-jobs",
       "title": "Factories lost 2.9 million jobs in the housing boom while construction added 900,000",
-      "description": "US jobs in manufacturing (black) and construction (grey), millions, seasonally adjusted, 1995 to 2015. From January 2001 to April 2006, when construction peaked, factory jobs fell from 17.1 million to 14.2 million and construction rose from 6.8 million to 7.7 million. Full monthly history from 1939 is in the data.",
+      "description": "US jobs in manufacturing (black) and construction (grey), thousands, seasonally adjusted, 1995 to 2015. From January 2001 to April 2006, when construction peaked, factory jobs fell from 17.1 million to 14.2 million and construction rose from 6.8 million to 7.7 million. Full monthly history from 1939 is in the data.",
       "resources": [
         "us-jobs-by-sector"
       ],
@@ -124,8 +124,8 @@
             0,
             20000
           ],
-          "tickFormat": "~s",
-          "label": "Jobs"
+          "tickFormat": ",d",
+          "label": "Jobs (thousands)"
         },
         "marks": [
           {
