@@ -104,7 +104,7 @@
     {
       "name": "factory-vs-construction-jobs",
       "title": "Factories lost 2.9 million jobs in the housing boom while construction added 900,000",
-      "description": "US jobs in manufacturing (black) and construction (grey), thousands, seasonally adjusted, 1939 to 2026.",
+      "description": "US jobs in manufacturing (black) and construction (grey), millions, seasonally adjusted, 1995 to 2015. From January 2001 to April 2006, when construction peaked, factory jobs fell from 17.1 million to 14.2 million and construction rose from 6.8 million to 7.7 million. Full monthly history from 1939 is in the data.",
       "resources": [
         "us-jobs-by-sector"
       ],
@@ -124,60 +124,62 @@
             0,
             20000
           ],
-          "tickFormat": ",d",
-          "label": "Jobs (thousands)"
+          "tickFormat": "~s",
+          "label": "Jobs"
         },
         "marks": [
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "date": "2001-01-01"
+              },
+              {
+                "date": "2006-04-01"
+              }
+            ],
+            "x": "date",
+            "stroke": "#d1d5db",
+            "strokeDasharray": "4,4"
+          },
           {
             "type": "line",
             "x": "date",
             "y": "manufacturing",
-            "stroke": "#111827"
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "date",
+                "gte": "1995-01-01"
+              },
+              {
+                "field": "date",
+                "lte": "2015-12-01"
+              }
+            ]
           },
           {
             "type": "line",
             "x": "date",
             "y": "construction",
-            "stroke": "#8b929d"
-          },
-          {
-            "type": "text",
-            "staticData": [
+            "stroke": "#8b929d",
+            "filter": [
               {
-                "date": "1979-06-01",
-                "v": 19553,
-                "label": "Factory jobs peaked at 19.6 million, June 1979"
+                "field": "date",
+                "gte": "1995-01-01"
+              },
+              {
+                "field": "date",
+                "lte": "2015-12-01"
               }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "middle",
-            "dy": -10
+            ]
           },
           {
             "type": "text",
             "staticData": [
               {
-                "date": "2006-04-01",
-                "v": 7726,
-                "label": "Housing-boom peak, April 2006"
-              }
-            ],
-            "x": "date",
-            "y": "v",
-            "text": "label",
-            "fontSize": 11,
-            "textAnchor": "end",
-            "dy": -10
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "date": "1950-01-01",
-                "v": 15500,
+                "date": "1995-03-01",
+                "v": 17262,
                 "label": "Manufacturing"
               }
             ],
@@ -185,14 +187,16 @@
             "y": "v",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "start"
+            "textAnchor": "start",
+            "dy": -12,
+            "fill": "#374151"
           },
           {
             "type": "text",
             "staticData": [
               {
-                "date": "1950-01-01",
-                "v": 3800,
+                "date": "1995-03-01",
+                "v": 5234,
                 "label": "Construction"
               }
             ],
@@ -200,7 +204,77 @@
             "y": "v",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "start"
+            "textAnchor": "start",
+            "dy": -12,
+            "fill": "#374151"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2001-01-01",
+                "v": 17105,
+                "label": "Jan 2001: 17.1 million"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "middle",
+            "dy": -14,
+            "fill": "#374151"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2006-04-01",
+                "v": 14223,
+                "label": "Apr 2006: 14.2 million"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -14,
+            "fill": "#374151"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2001-01-01",
+                "v": 6824,
+                "label": "6.8 million"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -10,
+            "fill": "#374151"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2006-04-01",
+                "v": 7726,
+                "label": "7.7 million, housing-boom peak"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -12,
+            "fill": "#374151"
           }
         ]
       }
